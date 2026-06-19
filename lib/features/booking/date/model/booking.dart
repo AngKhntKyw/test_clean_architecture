@@ -1,8 +1,8 @@
 class Booking {
-  final int id;
+  final int? id;
   final String serviceName;
 
-  const Booking({required this.id, required this.serviceName});
+  const Booking({this.id, required this.serviceName});
 
   factory Booking.fromJson(Map<String, dynamic> json) {
     return Booking(

@@ -16,7 +16,7 @@ class AddBookingPage extends StatefulWidget {
 class _AddBookingPageState extends State<AddBookingPage> {
   void addBooking() async {
     final result = await context.read<BookingProvider>().addBooking(
-      booking: Booking(id: 0, serviceName: "serviceName"),
+      booking: Booking(serviceName: "serviceName"),
     );
 
     if (mounted) {

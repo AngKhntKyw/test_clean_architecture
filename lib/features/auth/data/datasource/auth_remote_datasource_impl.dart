@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:test_clean_architecture/core/configs/app_configs.dart';
+import 'package:test_clean_architecture/core/constants/constants.dart';
 import 'package:test_clean_architecture/core/error/exceptions.dart';
 import 'package:test_clean_architecture/features/auth/data/datasource/auth_remote_datasource.dart';
 import 'package:test_clean_architecture/features/auth/data/model/login_response.dart';
@@ -21,7 +23,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   }) async {
     try {
       final response = await client.post(
-        Uri.parse('https://api.example.com/login'),
+        Uri.parse(AppConfigs.loginEndpoint),
         body: {'email': email, 'password': password},
       );
 
@@ -32,7 +34,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
         final loginResponse = LoginResponse.fromJson(jsonMap);
 
         await sharedPreferences.setString(
-          'accessToken',
+          AppConstants.accessToken,
           loginResponse.accessToken,
         );
 
